@@ -1,0 +1,53 @@
+{
+  "name": "vscode-ai-assistant",
+  "displayName": "DIY AI Assistant (Local)",
+  "description": "Cursor-style AI assistant using local LLM (Ollama)",
+  "version": "0.1.0",
+  "publisher": "yourname",
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:ai.chat.open"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "ai.chat.open", "title": "AI: Open Chat Sidebar" }
+    ],
+    "configuration": {
+      "title": "DIY AI Assistant",
+      "properties": {
+        "ai.endpoint": {
+          "type": "string",
+          "default": "http://127.0.0.1:11434",
+          "description": "Ollama HTTP endpoint"
+        },
+        "ai.model": {
+          "type": "string",
+          "default": "qwen2.5-coder:7b",
+          "description": "Model name (see `ollama list`)"
+        },
+        "ai.temperature": { "type": "number", "default": 0.2 },
+        "ai.maxTokens": { "type": "number", "default": 512 }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "lint": "echo \"(optional) add eslint here\"",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.105.0",
+    "esbuild": "^0.21.5",
+    "typescript": "^5.6.3"
+  }
+}
